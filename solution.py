@@ -1,12 +1,28 @@
+# solution by Eric Weber
+# a previous solution found the correct answer based on the input provided 
+# by advent of code but was incorrect for [[10, 9, 8, 7, 100]]
+# this latest version is correct for all input as well as the above 'extra' input
+
 def load_input() -> list[list[int]]:
   reports = []
   with open("input.txt", "r") as file:
     for line in file.readlines():
       reports.append([int(x) for x in line.split()])
   return reports
+ 
+
+def is_decreasing(l: list[int]) -> bool:
+  decrease_count = 0
+  increase_count = 0
+  for i in range(len(l)):
+    if l[i] > 0:
+      increase_count += 1
+    elif l[i] < 0:
+      decrease_count += 1
+  return decrease_count > increase_count
 
 def diffs_valid(l: list[int], depth = 0) -> bool:
-  if (sum(l) < 0):
+  if (is_decreasing(l)):
     # flips signs of differences, 
     # this is mostly because it makes it easier
     # for me to reason about what to do next
